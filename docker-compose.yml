@@ -1,0 +1,21 @@
+services:
+  coind:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${VNC_PORT}:5900"  # Raw VNC
+      - "${NOVNC_PORT}:6080"  # noVNC web UI
+      - "22011:22011"     # zetacoin p2p clearnet
+    environment:
+      DISPLAY: ":1"
+      VNC_PORT: "5900"
+      NOVNC_PORT: "6080"
+      VNC_PASSWORD: "${VNC_PASSWORD}"
+      RESOLUTION: "${RESOLUTION:-1280x800x24}"
+      COIND_RPC_USER: "${COIND_RPC_USER}"
+      COIND_RPC_PASSWORD: "${COIND_RPC_PASSWORD}"
+    volumes:
+      - ./dot-zetacoin:/home/zetacoin/.zetacoin
+    restart: unless-stopped
+
