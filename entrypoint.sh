@@ -62,10 +62,12 @@ exec "$BIN_PATH" \
     -rpcthreads=4 \
     -rpcuser=${COIND_RPC_USER} \
     -rpcpassword=${COIND_RPC_PASSWORD} \
-    -externalip=172.74.34.83 \
     -addnode=172.74.34.83 \
     -addnode=193.108.119.22 \
+    -addnode=204.168.248.13 \
     -addnode=207.180.252.200 \
     -addnode=45.32.215.101 \
-    -addnode=47.40.8.123 \
+    -addnode=79.229.128.220 \
+    -addnode=91.11.218.169 \
+    -addnode=91.99.146.250 \
     -addnode=99.92.129.5
